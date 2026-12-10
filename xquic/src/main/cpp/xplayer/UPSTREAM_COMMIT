@@ -1,0 +1,5 @@
+upstream_repository=reference
+upstream_commit=aca19f9f56bf1340746236593da8828c767516a4
+runtime_commit=99466bcce6b332b44f8ac4f16809ad4d51f06c68
+sigcomm_baseline=c42fddc0f1c7595c4754c01d3b05e2e3fa7fb713
+

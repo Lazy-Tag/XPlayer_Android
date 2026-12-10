@@ -1,0 +1,29 @@
+diff --git a/scripts/xquic.lds b/scripts/xquic.lds
+index 22142d3..cd5816a 100644
+--- a/scripts/xquic.lds
++++ b/scripts/xquic.lds
+@@ -32,6 +32,8 @@ XQUIC_VERS_1.0 {
+         xqc_write_http_priority;
+         xqc_parse_http_priority;
+         xqc_h3_request_set_priority;
++        xqc_h3_request_set_qoe_video_index;
++        xqc_h3_request_set_chorus_expected_time;
+         xqc_h3_engine_set_dec_max_dtable_capacity;
+         xqc_h3_engine_set_enc_max_dtable_capacity;
+         xqc_h3_engine_set_max_dtable_capacity;
+@@ -72,6 +74,7 @@ XQUIC_VERS_1.0 {
+         xqc_backup_scheduler_cb;
+         xqc_backup_fec_scheduler_cb;
+         xqc_rap_scheduler_cb;
++        xqc_chorus_scheduler_cb;
+         xqc_conn_is_ready_to_send_early_data;
+         xqc_h3_conn_send_ping;
+         xqc_conn_send_ping;
+@@ -98,6 +101,7 @@ XQUIC_VERS_1.0 {
+         xqc_default_reinj_ctl_cb;
+         xqc_deadline_reinj_ctl_cb;
+         xqc_dgram_reinj_ctl_cb;
++        xqc_chorus_reinj_ctl_cb;
+         xqc_datagram_get_mss;
+         xqc_datagram_send;
+         xqc_datagram_send_multiple;

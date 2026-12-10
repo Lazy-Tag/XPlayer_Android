@@ -1,0 +1,40 @@
+{
+  "actor_float_count": 119617,
+  "actor_parameter_bytes": 478468,
+  "architecture": "joint_cnn_fc_v3",
+  "checkpoint_sha256": "37dd409a07be2b75421cfc47469e71253cd18399d6518bf1ad0896990ea0fc7f",
+  "export_sha256": "951559e7359500c8851f75953a86524f6e60d21a3d7f5c80ed3717b304df2799",
+  "header_bytes": 184,
+  "payload_crc32": "6ee50b92",
+  "rates_kbps": [
+    300.0,
+    750.0,
+    1200.0,
+    1850.0,
+    2850.0,
+    4300.0
+  ],
+  "schema_version": 1,
+  "tensor_counts": {
+    "joint.conv.0.bias": 64,
+    "joint.conv.0.weight": 192,
+    "joint.conv.2.bias": 64,
+    "joint.conv.2.weight": 12288,
+    "joint.fc.0.bias": 64,
+    "joint.fc.0.weight": 81920,
+    "joint.fc.10.bias": 64,
+    "joint.fc.10.weight": 4096,
+    "joint.fc.12.bias": 64,
+    "joint.fc.12.weight": 4096,
+    "joint.fc.14.bias": 1,
+    "joint.fc.14.weight": 64,
+    "joint.fc.2.bias": 64,
+    "joint.fc.2.weight": 4096,
+    "joint.fc.4.bias": 64,
+    "joint.fc.4.weight": 4096,
+    "joint.fc.6.bias": 64,
+    "joint.fc.6.weight": 4096,
+    "joint.fc.8.bias": 64,
+    "joint.fc.8.weight": 4096
+  }
+}

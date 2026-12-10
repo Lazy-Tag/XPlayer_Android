@@ -1,0 +1,740 @@
+{
+  "schemaVersion": 1,
+  "playlistId": "blender-open-movies-4k-30s-v1",
+  "title": "Blender Open Movies · isolated 4K 30-second test feed",
+  "formatId": "xplayer-avc-aac-segmentbase-2s-variable-ladder-v3",
+  "ladderProfile": "uhd-fixed-6-v1",
+  "mediaBasePath": "/resource-4k/",
+  "durationSec": 30,
+  "segmentDurationSec": 2,
+  "chunkCount": 15,
+  "audioRepresentation": {
+    "id": "a0_128k",
+    "bandwidth": 128000,
+    "codecs": "mp4a.40.2",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "videos": [
+    {
+      "id": "daily-dweebs",
+      "title": "The Daily Dweebs",
+      "mpdPath": "videos/daily-dweebs/manifest.mpd",
+      "representations": [
+        {
+          "id": "v0_360p_700k",
+          "resolution": "360p",
+          "bandwidth": 700000,
+          "codecs": "avc1.4D401E",
+          "width": 640,
+          "height": 360,
+          "level": "3.0"
+        },
+        {
+          "id": "v1_480p_1200k",
+          "resolution": "480p",
+          "bandwidth": 1200000,
+          "codecs": "avc1.4D401F",
+          "width": 854,
+          "height": 480,
+          "level": "3.1"
+        },
+        {
+          "id": "v2_720p_3000k",
+          "resolution": "720p",
+          "bandwidth": 3000000,
+          "codecs": "avc1.4D401F",
+          "width": 1280,
+          "height": 720,
+          "level": "3.1"
+        },
+        {
+          "id": "v3_1080p_5500k",
+          "resolution": "1080p",
+          "bandwidth": 5500000,
+          "codecs": "avc1.4D4028",
+          "width": 1920,
+          "height": 1080,
+          "level": "4.0"
+        },
+        {
+          "id": "v4_2k_9000k",
+          "resolution": "2k",
+          "bandwidth": 9000000,
+          "codecs": "avc1.4D4032",
+          "width": 2560,
+          "height": 1440,
+          "level": "5.0"
+        },
+        {
+          "id": "v5_4k_14000k",
+          "resolution": "4k",
+          "bandwidth": 14000000,
+          "codecs": "avc1.4D4033",
+          "width": 3840,
+          "height": 2160,
+          "level": "5.1"
+        }
+      ],
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:The_Daily_Dweebs_-_Blender_Open_Movie-full_movie.webm",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b2/The_Daily_Dweebs_-_Blender_Open_Movie-full_movie.webm",
+      "sourceSizeBytes": 147627996,
+      "sourceSha256": "c68845fe300818a36a277afe6043820ccfc5b2306522e17773b8be2a1e8575d3",
+      "sourceDurationSec": 60,
+      "sourceWidth": 7680,
+      "sourceHeight": 4320,
+      "clipStartSec": 0,
+      "fourKSourceMode": "native",
+      "license": "CC BY 4.0",
+      "attribution": "Blender Foundation · The Daily Dweebs"
+    },
+    {
+      "id": "glass-half",
+      "title": "Glass Half",
+      "mpdPath": "videos/glass-half/manifest.mpd",
+      "representations": [
+        {
+          "id": "v0_360p_700k",
+          "resolution": "360p",
+          "bandwidth": 700000,
+          "codecs": "avc1.4D401E",
+          "width": 640,
+          "height": 360,
+          "level": "3.0"
+        },
+        {
+          "id": "v1_480p_1200k",
+          "resolution": "480p",
+          "bandwidth": 1200000,
+          "codecs": "avc1.4D401F",
+          "width": 854,
+          "height": 480,
+          "level": "3.1"
+        },
+        {
+          "id": "v2_720p_3000k",
+          "resolution": "720p",
+          "bandwidth": 3000000,
+          "codecs": "avc1.4D401F",
+          "width": 1280,
+          "height": 720,
+          "level": "3.1"
+        },
+        {
+          "id": "v3_1080p_5500k",
+          "resolution": "1080p",
+          "bandwidth": 5500000,
+          "codecs": "avc1.4D4028",
+          "width": 1920,
+          "height": 1080,
+          "level": "4.0"
+        },
+        {
+          "id": "v4_2k_9000k",
+          "resolution": "2k",
+          "bandwidth": 9000000,
+          "codecs": "avc1.4D4032",
+          "width": 2560,
+          "height": 1440,
+          "level": "5.0"
+        },
+        {
+          "id": "v5_4k_14000k",
+          "resolution": "4k",
+          "bandwidth": 14000000,
+          "codecs": "avc1.4D4033",
+          "width": 3840,
+          "height": 2160,
+          "level": "5.1"
+        }
+      ],
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Glass_Half_-_Blender_Open_Movie-full_movie.webm",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/02/Glass_Half_-_Blender_Open_Movie-full_movie.webm",
+      "sourceSizeBytes": 175136749,
+      "sourceSha256": "d11b4cc23a973e758ff7c45cce6fef0c287eab4ba248f9080cbd22a07014626b",
+      "sourceDurationSec": 193,
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "clipStartSec": 10,
+      "fourKSourceMode": "native",
+      "license": "CC BY 4.0",
+      "attribution": "Blender Foundation · Glass Half"
+    },
+    {
+      "id": "big-buck-bunny",
+      "title": "Big Buck Bunny",
+      "mpdPath": "videos/big-buck-bunny/manifest.mpd",
+      "representations": [
+        {
+          "id": "v0_360p_700k",
+          "resolution": "360p",
+          "bandwidth": 700000,
+          "codecs": "avc1.4D401E",
+          "width": 640,
+          "height": 360,
+          "level": "3.0"
+        },
+        {
+          "id": "v1_480p_1200k",
+          "resolution": "480p",
+          "bandwidth": 1200000,
+          "codecs": "avc1.4D401F",
+          "width": 854,
+          "height": 480,
+          "level": "3.1"
+        },
+        {
+          "id": "v2_720p_3000k",
+          "resolution": "720p",
+          "bandwidth": 3000000,
+          "codecs": "avc1.4D401F",
+          "width": 1280,
+          "height": 720,
+          "level": "3.1"
+        },
+        {
+          "id": "v3_1080p_5500k",
+          "resolution": "1080p",
+          "bandwidth": 5500000,
+          "codecs": "avc1.4D4028",
+          "width": 1920,
+          "height": 1080,
+          "level": "4.0"
+        },
+        {
+          "id": "v4_2k_9000k",
+          "resolution": "2k",
+          "bandwidth": 9000000,
+          "codecs": "avc1.4D4032",
+          "width": 2560,
+          "height": 1440,
+          "level": "5.0"
+        },
+        {
+          "id": "v5_4k_14000k",
+          "resolution": "4k",
+          "bandwidth": 14000000,
+          "codecs": "avc1.4D4033",
+          "width": 3840,
+          "height": 2160,
+          "level": "5.1"
+        }
+      ],
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c0/Big_Buck_Bunny_4K.webm/Big_Buck_Bunny_4K.webm.2160p.vp9.webm",
+      "sourceSizeBytes": 1304811606,
+      "sourceSha256": "1e1b7788f8f620679352fc4dfdc594d02a9401371bf976ab7f98e4a64f50bf65",
+      "sourceDurationSec": 635,
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "clipStartSec": 30,
+      "fourKSourceMode": "native",
+      "license": "CC BY 3.0",
+      "attribution": "Blender Foundation · Big Buck Bunny"
+    },
+    {
+      "id": "sintel",
+      "title": "Sintel",
+      "mpdPath": "videos/sintel/manifest.mpd",
+      "representations": [
+        {
+          "id": "v0_360p_700k",
+          "resolution": "360p",
+          "bandwidth": 700000,
+          "codecs": "avc1.4D401E",
+          "width": 640,
+          "height": 360,
+          "level": "3.0"
+        },
+        {
+          "id": "v1_480p_1200k",
+          "resolution": "480p",
+          "bandwidth": 1200000,
+          "codecs": "avc1.4D401F",
+          "width": 854,
+          "height": 480,
+          "level": "3.1"
+        },
+        {
+          "id": "v2_720p_3000k",
+          "resolution": "720p",
+          "bandwidth": 3000000,
+          "codecs": "avc1.4D401F",
+          "width": 1280,
+          "height": 720,
+          "level": "3.1"
+        },
+        {
+          "id": "v3_1080p_5500k",
+          "resolution": "1080p",
+          "bandwidth": 5500000,
+          "codecs": "avc1.4D4028",
+          "width": 1920,
+          "height": 1080,
+          "level": "4.0"
+        },
+        {
+          "id": "v4_2k_9000k",
+          "resolution": "2k",
+          "bandwidth": 9000000,
+          "codecs": "avc1.4D4032",
+          "width": 2560,
+          "height": 1440,
+          "level": "5.0"
+        },
+        {
+          "id": "v5_4k_14000k",
+          "resolution": "4k",
+          "bandwidth": 14000000,
+          "codecs": "avc1.4D4033",
+          "width": 3840,
+          "height": 2160,
+          "level": "5.1"
+        }
+      ],
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Sintel_movie_4K.webm",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f1/Sintel_movie_4K.webm/Sintel_movie_4K.webm.2160p.vp9.webm",
+      "sourceSizeBytes": 1141575557,
+      "sourceSha256": "10e6780516f07933e9d6025492aa9a8d26293367ff29ca48d1d5e7f2af56055f",
+      "sourceDurationSec": 888,
+      "sourceWidth": 3840,
+      "sourceHeight": 1636,
+      "clipStartSec": 60,
+      "fourKSourceMode": "native",
+      "license": "CC BY 3.0",
+      "attribution": "Blender Foundation · Sintel"
+    },
+    {
+      "id": "tears-of-steel",
+      "title": "Tears of Steel",
+      "mpdPath": "videos/tears-of-steel/manifest.mpd",
+      "representations": [
+        {
+          "id": "v0_360p_700k",
+          "resolution": "360p",
+          "bandwidth": 700000,
+          "codecs": "avc1.4D401E",
+          "width": 640,
+          "height": 360,
+          "level": "3.0"
+        },
+        {
+          "id": "v1_480p_1200k",
+          "resolution": "480p",
+          "bandwidth": 1200000,
+          "codecs": "avc1.4D401F",
+          "width": 854,
+          "height": 480,
+          "level": "3.1"
+        },
+        {
+          "id": "v2_720p_3000k",
+          "resolution": "720p",
+          "bandwidth": 3000000,
+          "codecs": "avc1.4D401F",
+          "width": 1280,
+          "height": 720,
+          "level": "3.1"
+        },
+        {
+          "id": "v3_1080p_5500k",
+          "resolution": "1080p",
+          "bandwidth": 5500000,
+          "codecs": "avc1.4D4028",
+          "width": 1920,
+          "height": 1080,
+          "level": "4.0"
+        },
+        {
+          "id": "v4_2k_9000k",
+          "resolution": "2k",
+          "bandwidth": 9000000,
+          "codecs": "avc1.4D4032",
+          "width": 2560,
+          "height": 1440,
+          "level": "5.0"
+        },
+        {
+          "id": "v5_4k_14000k",
+          "resolution": "4k",
+          "bandwidth": 14000000,
+          "codecs": "avc1.4D4033",
+          "width": 3840,
+          "height": 2160,
+          "level": "5.1"
+        }
+      ],
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Tears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm",
+      "sourceSizeBytes": 958806974,
+      "sourceSha256": "76d05c9a5d08c4fe686374f869f58a079e22db29b58c24f36611e79c88ff3ddf",
+      "sourceDurationSec": 734,
+      "sourceWidth": 3840,
+      "sourceHeight": 1714,
+      "clipStartSec": 45,
+      "fourKSourceMode": "native",
+      "license": "CC BY 3.0",
+      "attribution": "Blender Foundation · Tears of Steel"
+    },
+    {
+      "id": "charge",
+      "title": "Charge",
+      "mpdPath": "videos/charge/manifest.mpd",
+      "representations": [
+        {
+          "id": "v0_360p_700k",
+          "resolution": "360p",
+          "bandwidth": 700000,
+          "codecs": "avc1.4D401E",
+          "width": 640,
+          "height": 360,
+          "level": "3.0"
+        },
+        {
+          "id": "v1_480p_1200k",
+          "resolution": "480p",
+          "bandwidth": 1200000,
+          "codecs": "avc1.4D401F",
+          "width": 854,
+          "height": 480,
+          "level": "3.1"
+        },
+        {
+          "id": "v2_720p_3000k",
+          "resolution": "720p",
+          "bandwidth": 3000000,
+          "codecs": "avc1.4D401F",
+          "width": 1280,
+          "height": 720,
+          "level": "3.1"
+        },
+        {
+          "id": "v3_1080p_5500k",
+          "resolution": "1080p",
+          "bandwidth": 5500000,
+          "codecs": "avc1.4D4028",
+          "width": 1920,
+          "height": 1080,
+          "level": "4.0"
+        },
+        {
+          "id": "v4_2k_9000k",
+          "resolution": "2k",
+          "bandwidth": 9000000,
+          "codecs": "avc1.4D4032",
+          "width": 2560,
+          "height": 1440,
+          "level": "5.0"
+        },
+        {
+          "id": "v5_4k_14000k",
+          "resolution": "4k",
+          "bandwidth": 14000000,
+          "codecs": "avc1.4D4033",
+          "width": 3840,
+          "height": 2160,
+          "level": "5.1"
+        }
+      ],
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Charge_-_Blender_Open_Movie-full_movie.webm",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Charge_-_Blender_Open_Movie-full_movie.webm",
+      "sourceSizeBytes": 223478979,
+      "sourceSha256": "4b3a941937f2718f50e60cc110d198cb196f985c547a2311b57276236c53bfd2",
+      "sourceDurationSec": 263,
+      "sourceWidth": 3840,
+      "sourceHeight": 1608,
+      "clipStartSec": 15,
+      "fourKSourceMode": "native",
+      "license": "CC BY 4.0",
+      "attribution": "Blender Studio · Charge"
+    },
+    {
+      "id": "singularity",
+      "title": "SINGULARITY",
+      "mpdPath": "videos/singularity/manifest.mpd",
+      "representations": [
+        {
+          "id": "v0_360p_700k",
+          "resolution": "360p",
+          "bandwidth": 700000,
+          "codecs": "avc1.4D401E",
+          "width": 640,
+          "height": 360,
+          "level": "3.0"
+        },
+        {
+          "id": "v1_480p_1200k",
+          "resolution": "480p",
+          "bandwidth": 1200000,
+          "codecs": "avc1.4D401F",
+          "width": 854,
+          "height": 480,
+          "level": "3.1"
+        },
+        {
+          "id": "v2_720p_3000k",
+          "resolution": "720p",
+          "bandwidth": 3000000,
+          "codecs": "avc1.4D401F",
+          "width": 1280,
+          "height": 720,
+          "level": "3.1"
+        },
+        {
+          "id": "v3_1080p_5500k",
+          "resolution": "1080p",
+          "bandwidth": 5500000,
+          "codecs": "avc1.4D4028",
+          "width": 1920,
+          "height": 1080,
+          "level": "4.0"
+        },
+        {
+          "id": "v4_2k_9000k",
+          "resolution": "2k",
+          "bandwidth": 9000000,
+          "codecs": "avc1.4D4032",
+          "width": 2560,
+          "height": 1440,
+          "level": "5.0"
+        },
+        {
+          "id": "v5_4k_14000k",
+          "resolution": "4k",
+          "bandwidth": 14000000,
+          "codecs": "avc1.4D4033",
+          "width": 3840,
+          "height": 2160,
+          "level": "5.1"
+        }
+      ],
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:SINGULARITY_-_Blender_Open_Movie-full_movie.webm",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f2/SINGULARITY_-_Blender_Open_Movie-full_movie.webm",
+      "sourceSizeBytes": 728573461,
+      "sourceSha256": "8ded3110867f0f390deb06aab8df41f46ce57e2cac760fdf01470cfec382e96f",
+      "sourceDurationSec": 391,
+      "sourceWidth": 3840,
+      "sourceHeight": 1608,
+      "clipStartSec": 30,
+      "fourKSourceMode": "native",
+      "license": "CC BY 4.0",
+      "attribution": "Blender Studio · SINGULARITY"
+    },
+    {
+      "id": "spring",
+      "title": "Spring",
+      "mpdPath": "videos/spring/manifest.mpd",
+      "representations": [
+        {
+          "id": "v0_360p_700k",
+          "resolution": "360p",
+          "bandwidth": 700000,
+          "codecs": "avc1.4D401E",
+          "width": 640,
+          "height": 360,
+          "level": "3.0"
+        },
+        {
+          "id": "v1_480p_1200k",
+          "resolution": "480p",
+          "bandwidth": 1200000,
+          "codecs": "avc1.4D401F",
+          "width": 854,
+          "height": 480,
+          "level": "3.1"
+        },
+        {
+          "id": "v2_720p_3000k",
+          "resolution": "720p",
+          "bandwidth": 3000000,
+          "codecs": "avc1.4D401F",
+          "width": 1280,
+          "height": 720,
+          "level": "3.1"
+        },
+        {
+          "id": "v3_1080p_5500k",
+          "resolution": "1080p",
+          "bandwidth": 5500000,
+          "codecs": "avc1.4D4028",
+          "width": 1920,
+          "height": 1080,
+          "level": "4.0"
+        },
+        {
+          "id": "v4_2k_9000k",
+          "resolution": "2k",
+          "bandwidth": 9000000,
+          "codecs": "avc1.4D4032",
+          "width": 2560,
+          "height": 1440,
+          "level": "5.0"
+        },
+        {
+          "id": "v5_4k_14000k",
+          "resolution": "4k",
+          "bandwidth": 14000000,
+          "codecs": "avc1.4D4033",
+          "width": 3840,
+          "height": 2160,
+          "level": "5.1"
+        }
+      ],
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Spring_-_Blender_Open_Movie.webm",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Spring_-_Blender_Open_Movie.webm",
+      "sourceSizeBytes": 81781205,
+      "sourceSha256": "d691a199035cc7d295210b286f8f6734893c7d4358d228081af6f0da98a56343",
+      "sourceDurationSec": 464,
+      "sourceWidth": 2048,
+      "sourceHeight": 858,
+      "clipStartSec": 30,
+      "fourKSourceMode": "upscaled",
+      "license": "CC BY 4.0",
+      "attribution": "Blender Animation Studio · Spring"
+    },
+    {
+      "id": "coffee-run",
+      "title": "Coffee Run",
+      "mpdPath": "videos/coffee-run/manifest.mpd",
+      "representations": [
+        {
+          "id": "v0_360p_700k",
+          "resolution": "360p",
+          "bandwidth": 700000,
+          "codecs": "avc1.4D401E",
+          "width": 640,
+          "height": 360,
+          "level": "3.0"
+        },
+        {
+          "id": "v1_480p_1200k",
+          "resolution": "480p",
+          "bandwidth": 1200000,
+          "codecs": "avc1.4D401F",
+          "width": 854,
+          "height": 480,
+          "level": "3.1"
+        },
+        {
+          "id": "v2_720p_3000k",
+          "resolution": "720p",
+          "bandwidth": 3000000,
+          "codecs": "avc1.4D401F",
+          "width": 1280,
+          "height": 720,
+          "level": "3.1"
+        },
+        {
+          "id": "v3_1080p_5500k",
+          "resolution": "1080p",
+          "bandwidth": 5500000,
+          "codecs": "avc1.4D4028",
+          "width": 1920,
+          "height": 1080,
+          "level": "4.0"
+        },
+        {
+          "id": "v4_2k_9000k",
+          "resolution": "2k",
+          "bandwidth": 9000000,
+          "codecs": "avc1.4D4032",
+          "width": 2560,
+          "height": 1440,
+          "level": "5.0"
+        },
+        {
+          "id": "v5_4k_14000k",
+          "resolution": "4k",
+          "bandwidth": 14000000,
+          "codecs": "avc1.4D4033",
+          "width": 3840,
+          "height": 2160,
+          "level": "5.1"
+        }
+      ],
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Coffee_Run_-_Blender_Open_Movie-full_movie.webm",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Coffee_Run_-_Blender_Open_Movie-full_movie.webm",
+      "sourceSizeBytes": 29260881,
+      "sourceSha256": "cd58fc73847d22e64fe7c1a3e5fb9de0c427282b11a79f83d121d8acbd9390c4",
+      "sourceDurationSec": 185,
+      "sourceWidth": 1920,
+      "sourceHeight": 804,
+      "clipStartSec": 10,
+      "fourKSourceMode": "upscaled",
+      "license": "CC BY 4.0",
+      "attribution": "Blender Animation Studio · Coffee Run"
+    },
+    {
+      "id": "cosmos-laundromat",
+      "title": "Cosmos Laundromat: First Cycle",
+      "mpdPath": "videos/cosmos-laundromat/manifest.mpd",
+      "representations": [
+        {
+          "id": "v0_360p_700k",
+          "resolution": "360p",
+          "bandwidth": 700000,
+          "codecs": "avc1.4D401E",
+          "width": 640,
+          "height": 360,
+          "level": "3.0"
+        },
+        {
+          "id": "v1_480p_1200k",
+          "resolution": "480p",
+          "bandwidth": 1200000,
+          "codecs": "avc1.4D401F",
+          "width": 854,
+          "height": 480,
+          "level": "3.1"
+        },
+        {
+          "id": "v2_720p_3000k",
+          "resolution": "720p",
+          "bandwidth": 3000000,
+          "codecs": "avc1.4D401F",
+          "width": 1280,
+          "height": 720,
+          "level": "3.1"
+        },
+        {
+          "id": "v3_1080p_5500k",
+          "resolution": "1080p",
+          "bandwidth": 5500000,
+          "codecs": "avc1.4D4028",
+          "width": 1920,
+          "height": 1080,
+          "level": "4.0"
+        },
+        {
+          "id": "v4_2k_9000k",
+          "resolution": "2k",
+          "bandwidth": 9000000,
+          "codecs": "avc1.4D4032",
+          "width": 2560,
+          "height": 1440,
+          "level": "5.0"
+        },
+        {
+          "id": "v5_4k_14000k",
+          "resolution": "4k",
+          "bandwidth": 14000000,
+          "codecs": "avc1.4D4033",
+          "width": 3840,
+          "height": 2160,
+          "level": "5.1"
+        }
+      ],
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Cosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Cosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm",
+      "sourceSizeBytes": 594685641,
+      "sourceSha256": "57aac9759599d8708b1881c6f0fcb594a31265c22d853a9ea623987b4d0f2d98",
+      "sourceDurationSec": 731,
+      "sourceWidth": 2048,
+      "sourceHeight": 858,
+      "clipStartSec": 45,
+      "fourKSourceMode": "upscaled",
+      "license": "CC BY-SA 3.0",
+      "attribution": "Blender Foundation · Cosmos Laundromat"
+    }
+  ]
+}

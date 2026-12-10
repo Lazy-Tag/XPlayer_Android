@@ -1,0 +1,101 @@
+plugins {
+    id 'com.android.application'
+    id 'kotlin-android'
+}
+
+def localDeployment = new Properties()
+def localConfig = rootProject.file("local.properties")
+if (localConfig.isFile()) {
+    localConfig.withInputStream { localDeployment.load(it) }
+}
+def endpoint = { String name, String fallback ->
+    project.findProperty(name) ?: localDeployment.getProperty(name) ?: fallback
+}
+
+android {
+    namespace "com.example.xquicdemo"
+    compileSdkVersion 34
+
+    ndkVersion "27.2.12479018"
+    buildFeatures {
+        buildConfig true
+    }
+
+    // A deployment can supply a domain-scoped trust configuration outside the source tree.
+    def deploymentRes = project.findProperty("xplayerDeploymentRes")
+    if (deploymentRes) {
+        sourceSets.debug.res.srcDir(file(deploymentRes))
+        sourceSets.release.res.srcDir(file(deploymentRes))
+    }
+
+    defaultConfig {
+        applicationId "com.example.xquicdemo"
+        minSdkVersion 23
+        targetSdkVersion 34
+        versionCode 5
+        versionName "1.4"
+        def reportUrl = endpoint("xplayerReportUrl", "https://media.invalid/v1/xplayer/report")
+        def feedEndpoint = endpoint("xplayerFeedEndpoint", "https://media.invalid/v1/xplayer/feed")
+        def fourKFeedEndpoint = endpoint("xplayer4kFeedEndpoint", "https://media.invalid/v1/xplayer/feed-4k")
+        buildConfigField "String", "XPLAYER_REPORT_URL", groovy.json.JsonOutput.toJson(reportUrl)
+        buildConfigField "String", "XPLAYER_FEED_ENDPOINT", groovy.json.JsonOutput.toJson(feedEndpoint)
+        buildConfigField "String", "XPLAYER_4K_FEED_ENDPOINT", groovy.json.JsonOutput.toJson(fourKFeedEndpoint)
+        buildConfigField "String", "XPLAYER_TENANT_ID", groovy.json.JsonOutput.toJson(project.findProperty("xplayerTenantId") ?: "")
+        buildConfigField "String", "XPLAYER_CLIENT_ID", groovy.json.JsonOutput.toJson(project.findProperty("xplayerClientId") ?: "")
+        ndk {
+            abiFilters "armeabi-v7a", "arm64-v8a","x86_64"
+        }
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    packagingOptions {
+        jniLibs {
+            // Extract native libraries on install for the supported ABIs.
+            useLegacyPackaging true
+        }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8
+    }
+}
+
+dependencies {
+
+    implementation "com.squareup.okhttp3:okhttp:4.12.0"
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
+    implementation 'androidx.core:core-ktx:1.7.0'
+    implementation 'androidx.appcompat:appcompat:1.4.1'
+    implementation 'com.google.android.material:material:1.5.0'
+
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.4.3")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.5.0")
+
+    //debugImplementation 'com.squareup.leakcanary:leakcanary-android:2.4'
+
+    //implementation 'io.github.yangqingyuan:teki-quic:1.0.5'
+    implementation project(":xquic")
+    implementation 'com.google.code.gson:gson:2.8.9'
+    // XPlayer owns all network I/O. Media3 is used only as the DASH/fMP4
+    // extractor, decoder and renderer on top of the native xquic data source.
+    implementation 'androidx.media3:media3-exoplayer:1.4.1'
+    implementation 'androidx.media3:media3-exoplayer-dash:1.4.1'
+    implementation 'androidx.media3:media3-ui:1.4.1'
+    implementation 'androidx.viewpager2:viewpager2:1.0.0'
+
+    testImplementation 'junit:junit:4.13.2'
+    // Android's framework org.json methods are stubs in local JVM tests.
+    testImplementation 'org.json:json:20240303'
+}

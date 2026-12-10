@@ -1,0 +1,32 @@
+diff --git a/include/xquic/xqc_http3.h b/include/xquic/xqc_http3.h
+index d15a38a..175de2d 100644
+--- a/include/xquic/xqc_http3.h
++++ b/include/xquic/xqc_http3.h
+@@ -5,6 +5,10 @@
+ #ifndef XQC_H3_H
+ #define XQC_H3_H
+
++/* Public marker for the aca19f9 XPlayer transport extensions consumed by
++ * the custom Tengine integration. */
++#define XQC_XPLAYER_EXPERIMENT_API 1
++
+ #include "xquic.h"
+
+
+@@ -842,6 +846,16 @@ XQC_EXPORT_PUBLIC_API
+ xqc_int_t xqc_h3_request_set_priority(xqc_h3_request_t *h3r,
+     xqc_h3_priority_t *prio);
+
++/** Attach the logical video index used by the Amphi QoE scheduler. */
++XQC_EXPORT_PUBLIC_API
++void xqc_h3_request_set_qoe_video_index(xqc_h3_request_t *h3r,
++    int video_index);
++
++/** Attach the Chorus expected completion time in microseconds. */
++XQC_EXPORT_PUBLIC_API
++void xqc_h3_request_set_chorus_expected_time(xqc_h3_request_t *h3r,
++    uint64_t expected_time_us);
++
+ /****************************/
+ /* New APIs for extended H3 */
+ /****************************/

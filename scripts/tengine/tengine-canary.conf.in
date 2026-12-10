@@ -1,0 +1,95 @@
+worker_processes 1;
+pid @@REMOTE_ROOT@@/run/tengine-quic.pid;
+error_log "pipe:rollback @@REMOTE_ROOT@@/logs/error-quic.log interval=1d baknum=2 maxsize=8M adjust=60" info;
+
+events {
+    worker_connections 4096;
+}
+
+# xquic transport/statistics log (separate from HTTP access/error logs).
+xquic_log "pipe:rollback @@REMOTE_ROOT@@/logs/xquic.log interval=1d baknum=4 maxsize=24M adjust=60" info;
+
+http {
+    include mime.types;
+    default_type application/octet-stream;
+    log_format xplayer_transport
+        '$time_iso8601 protocol=$server_protocol status=$status bytes=$body_bytes_sent '
+        'request_time=$request_time transport=$http_x_xplayer_transport '
+        'quic_attempted=$http_x_xplayer_quic_attempted feed=$http_x_xplayer_feed '
+        'range="$http_range" request="$request"';
+    access_log "pipe:rollback @@REMOTE_ROOT@@/logs/access-quic.log interval=1d baknum=2 maxsize=8M adjust=60" xplayer_transport;
+    sendfile on;
+    keepalive_timeout 30;
+
+    xquic_ssl_certificate @@CERTIFICATE@@;
+    xquic_ssl_certificate_key @@PRIVATE_KEY@@;
+    # `xquic_log` above receives the engine's stats/report stream and is
+    # bounded by Tengine rollback. Disable the unused second raw writer so a
+    # future module default cannot create an unbounded duplicate log.
+    xquic_log_file /dev/null;
+    xquic_log_level info;
+    xquic_enable_keylog off;
+
+    # Exact aca19f9/qoe_test server-side transport profile:
+    # CUBIC, init cwnd=32, M=1, X=1, Y=1, R=2, 1200-byte packets.
+    xquic_xplayer_profile on;
+    xquic_congestion_control cubic;
+    xquic_init_cwnd_pkt 32;
+    xquic_idle_time_out 60000;
+    xquic_enable_multipath 1;
+    xquic_multipath_scheduler @@SCHEDULER@@;
+    xquic_mp_enable_reinjection 2;
+    xquic_reinjection_control @@REINJECTION_CONTROL@@;
+    xquic_standby_path_probe_timeout 1000;
+    xquic_init_pkt_out_size 1200;
+
+    server {
+        # Keep the HTTP/3 worker UDP-only. Tengine's XQUIC certificate
+        # callback can deadlock the single worker when a conventional TLS
+        # listener shares the process. A separately managed Tengine process
+        # serves the explicit TCP fallback on the same numeric port.
+        listen @@CANARY_PORT@@ xquic reuseport rcvbuf=5242880;
+        server_name _;
+        root @@MEDIA_ROOT@@;
+
+        add_header Alt-Svc 'h3=":@@CANARY_PORT@@"; ma=86400' always;
+
+        # nginx's static module provides exact byte-range 206 responses. The
+        # XPlayer normally transports feed + media over HTTP/3. TCP serves
+        # browsers and the explicitly labelled whole-run fallback.
+        # The client knows only this API-shaped endpoint. The generated JSON
+        # filename remains an internal publication detail on the origin.
+        location = /v1/xplayer/feed {
+            default_type application/json;
+            add_header Cache-Control "no-store" always;
+            # A location-level add_header resets inherited add_header values,
+            # so repeat Alt-Svc explicitly for feed bootstrap responses.
+            add_header Alt-Svc 'h3=":@@CANARY_PORT@@"; ma=86400' always;
+            try_files /resource/playlist.json =404;
+        }
+
+        location = /resource/playlist.json {
+            internal;
+        }
+
+        # The optional 4K experiment corpus is an independently published,
+        # read-only release. It never replaces the ordinary /resource tree.
+        location = /v1/xplayer/feed-4k {
+            default_type application/json;
+            add_header Cache-Control "no-store" always;
+            add_header Alt-Svc 'h3=":@@CANARY_PORT@@"; ma=86400' always;
+            alias @@MEDIA_4K_ROOT@@/playlist.json;
+        }
+
+        location = /resource-4k/playlist.json {
+            internal;
+        }
+
+        location /resource-4k/ {
+            alias @@MEDIA_4K_ROOT@@/;
+        }
+
+        location / {
+        }
+    }
+}

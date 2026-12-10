@@ -1,0 +1,89 @@
+worker_processes 1;
+pid @@REMOTE_ROOT@@/run/tengine-tcp.pid;
+error_log "pipe:rollback @@REMOTE_ROOT@@/logs/error-tcp.log interval=1d baknum=2 maxsize=8M adjust=60" info;
+
+events {
+    worker_connections 4096;
+}
+
+http {
+    include mime.types;
+    default_type application/octet-stream;
+    log_format xplayer_transport
+        '$time_iso8601 protocol=$server_protocol status=$status bytes=$body_bytes_sent '
+        'request_time=$request_time transport=$http_x_xplayer_transport '
+        'quic_attempted=$http_x_xplayer_quic_attempted feed=$http_x_xplayer_feed '
+        'range="$http_range" request="$request"';
+    access_log "pipe:rollback @@REMOTE_ROOT@@/logs/access-tcp.log interval=1d baknum=2 maxsize=16M adjust=60" xplayer_transport;
+    sendfile on;
+    keepalive_timeout 30;
+
+    server {
+        # Android reaches this listener only after its QUIC gate has recorded
+        # a transport failure. TCP and UDP are distinct sockets, so both
+        # processes can safely expose the standard HTTPS port.
+        listen @@CANARY_PORT@@ ssl;
+        server_name _;
+        root @@MEDIA_ROOT@@;
+
+        ssl_certificate @@CERTIFICATE@@;
+        ssl_certificate_key @@PRIVATE_KEY@@;
+        ssl_protocols TLSv1.2 TLSv1.3;
+        add_header Alt-Svc 'h3=":@@CANARY_PORT@@"; ma=86400' always;
+
+        location = /v1/xplayer/feed {
+            default_type application/json;
+            add_header Cache-Control "no-store" always;
+            add_header Alt-Svc 'h3=":@@CANARY_PORT@@"; ma=86400' always;
+            try_files /resource/playlist.json =404;
+        }
+
+        location = /resource/playlist.json {
+            internal;
+        }
+
+        location = /v1/xplayer/feed-4k {
+            default_type application/json;
+            add_header Cache-Control "no-store" always;
+            add_header Alt-Svc 'h3=":@@CANARY_PORT@@"; ma=86400' always;
+            alias @@MEDIA_4K_ROOT@@/playlist.json;
+        }
+
+        location = /resource-4k/playlist.json {
+            internal;
+        }
+
+        location /resource-4k/ {
+            alias @@MEDIA_4K_ROOT@@/;
+        }
+
+        # Experience reports are ordinary control-plane HTTPS requests. Keep
+        # the receiver bound to loopback-only TCP/8444 and expose it through
+        # the same pinned TLS authority as the feed. This does not proxy media:
+        # Android still attempts native XQUIC on UDP/443 before any fallback.
+        location = /v1/xplayer/report {
+            client_max_body_size 64k;
+            proxy_http_version 1.1;
+            proxy_set_header Connection "";
+            proxy_set_header Host 127.0.0.1:8444;
+            proxy_pass http://127.0.0.1:8444/report;
+        }
+
+        location = /v1/xplayer/report/healthz {
+            proxy_http_version 1.1;
+            proxy_set_header Connection "";
+            proxy_set_header Host 127.0.0.1:8444;
+            proxy_pass http://127.0.0.1:8444/healthz;
+        }
+
+        location = /v1/xplayer/report/statistics {
+            proxy_http_version 1.1;
+            proxy_set_header Connection "";
+            proxy_set_header Host 127.0.0.1:8444;
+            proxy_pass http://127.0.0.1:8444/statistics;
+        }
+
+        location / {
+        }
+    }
+}

@@ -1,0 +1,61 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -424,8 +424,12 @@ else()
+             "-ldl -Wl,--whole-archive -Wl,--version-script=${CMAKE_CURRENT_SOURCE_DIR}/scripts/xquic.lds"
+             ${SSL_LIB_PATH}
+             "-Wl,--no-whole-archive"
+-            -lpthread
+     )
++    if(ANDROID)
++        target_link_libraries(xquic c++_shared)
++    else()
++        target_link_libraries(xquic -lpthread)
++    endif()
+ endif()
+ 
+ 
+diff --git a/scripts/xquic.lds b/scripts/xquic.lds
+--- a/scripts/xquic.lds
++++ b/scripts/xquic.lds
+@@ -128,6 +128,28 @@ XQUIC_VERS_1.0 {
+         xqc_xor_code_cb;
+         xqc_packet_mask_code_cb;
+         xqc_conn_set_init_idle_timeout;
++        xqc_chorus_reinj_ctl_cb;
++        xqc_chorus_scheduler_cb;
++        xqc_conn_continue_send_by_conn;
++        xqc_conn_get_public_local_trans_settings;
++        xqc_conn_get_public_remote_trans_settings;
++        xqc_conn_get_qos_stats;
++        xqc_conn_get_type;
++        xqc_conn_set_pkt_filter_callback;
++        xqc_conn_set_public_local_trans_settings;
++        xqc_conn_set_public_remote_trans_settings;
++        xqc_conn_unset_pkt_filter_callback;
++        xqc_ecf_scheduler_cb;
++        xqc_engine_get_conn_by_scid;
++        xqc_engine_set_config;
++        xqc_engine_set_log_level;
++        xqc_get_bandwidth;
++        xqc_get_conn_alp_user_data_by_stream;
++        xqc_h3_conn_get_xqc_conn;
++        xqc_h3_conn_set_qpack_dtable_cap;
++        xqc_h3_conn_update_qoe;
++        xqc_stream_create_with_direction;
++        xqc_stream_get_direction;
+     local:
+         *;
+ };
+diff --git a/src/transport/xqc_conn.h b/src/transport/xqc_conn.h
+--- a/src/transport/xqc_conn.h
++++ b/src/transport/xqc_conn.h
+@@ -590,6 +590,8 @@ xqc_connection_t *xqc_conn_server_create(xqc_engine_t *engine, const struct soc
+     socklen_t local_addrlen, const struct sockaddr *peer_addr, socklen_t peer_addrlen,
+     xqc_cid_t *dcid, xqc_cid_t *scid, xqc_conn_settings_t *settings, void *user_data);
+ 
++xqc_int_t xqc_conn_server_accept(xqc_connection_t *c);
++
+ void xqc_conn_destroy(xqc_connection_t *xc);
+ 
+ xqc_int_t xqc_conn_client_on_alpn(xqc_connection_t *conn, const unsigned char *alpn, size_t alpn_len);

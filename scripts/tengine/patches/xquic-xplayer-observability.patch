@@ -1,0 +1,164 @@
+diff --git a/src/transport/xqc_xplayer_logic.h b/src/transport/xqc_xplayer_logic.h
+new file mode 100644
+index 0000000..a1d02dc
+--- /dev/null
++++ b/src/transport/xqc_xplayer_logic.h
+@@ -0,0 +1,44 @@
++/**
++ * Small, deterministic XPlayer policy predicates shared by production code
++ * and the deployment unit test. Keep this header free of transport objects so
++ * the boundary behavior can be tested without constructing an XQUIC engine.
++ */
++#ifndef _XQC_XPLAYER_LOGIC_H_INCLUDED_
++#define _XQC_XPLAYER_LOGIC_H_INCLUDED_
++
++#include <stdint.h>
++
++#include "src/common/xqc_config.h"
++
++typedef enum {
++    XQC_XPLAYER_DEADLINE_WAIT = 0,
++    XQC_XPLAYER_DEADLINE_REINJECT = 1,
++    XQC_XPLAYER_DEADLINE_HIGH_BUFFER_SKIP = 2,
++} xqc_xplayer_deadline_decision_t;
++
++static inline xqc_xplayer_deadline_decision_t
++xqc_xplayer_deadline_server_decision(double buffer_time, uint64_t srtt_us)
++{
++    if (buffer_time > XQC_HIGH_THRESHOLD) {
++        return XQC_XPLAYER_DEADLINE_HIGH_BUFFER_SKIP;
++    }
++
++    if (buffer_time < XQC_LOW_THRESHOLD
++        || (double)srtt_us > buffer_time * 1000000.0)
++    {
++        return XQC_XPLAYER_DEADLINE_REINJECT;
++    }
++
++    return XQC_XPLAYER_DEADLINE_WAIT;
++}
++
++static inline int
++xqc_xplayer_amphi_multistream_enabled(int is_server,
++    uint64_t mp_scheduler_t, uint32_t positive_streams,
++    uint32_t sendable_streams)
++{
++    return is_server && mp_scheduler_t
++           && positive_streams > 1 && sendable_streams > 1;
++}
++
++#endif /* _XQC_XPLAYER_LOGIC_H_INCLUDED_ */
+diff --git a/src/transport/xqc_conn.h b/src/transport/xqc_conn.h
+index 6180968..4853b33 100644
+--- a/src/transport/xqc_conn.h
++++ b/src/transport/xqc_conn.h
+@@ -557,6 +557,15 @@ struct xqc_connection_s {
+     uint64_t                        conn_qoe_ack_minrtt_version;
+     xqc_conn_qoe_sched_t            conn_qoe_sched;
+     xqc_conn_stream_bw_log_t        server_fin_bw_log;
++
++    /* Low-volume XPlayer server observability. These counters are emitted
++     * once when the connection closes; they never add per-packet log lines. */
++    uint64_t                        xplayer_deadline_threshold_checks;
++    uint64_t                        xplayer_deadline_reinject_decisions;
++    uint64_t                        xplayer_deadline_high_buffer_skips;
++    uint64_t                        xplayer_amphi_multistream_rounds;
++    uint32_t                        xplayer_amphi_positive_streams_max;
++    uint32_t                        xplayer_amphi_sendable_streams_max;
+
+     struct {
+         xqc_list_head_t             conn_ack_record_info_list;
+diff --git a/src/transport/reinjection_control/xqc_reinj_deadline.c b/src/transport/reinjection_control/xqc_reinj_deadline.c
+index 6299cd8..d6df7cd 100644
+--- a/src/transport/reinjection_control/xqc_reinj_deadline.c
++++ b/src/transport/reinjection_control/xqc_reinj_deadline.c
+@@ -14,5 +14,6 @@
+ #include "src/transport/xqc_utils.h"
+ #include "src/transport/xqc_packet_out.h"
++#include "src/transport/xqc_xplayer_logic.h"
+
+ #include "src/common/xqc_common.h"
+ #include "src/common/xqc_malloc.h"
+@@ -107,11 +108,17 @@ xqc_deadline_reinj_can_reinject_before_sched(xqc_deadline_reinj_ctl_t *rctl,
+         return XQC_TRUE;
+     }
+
+-    if (buffer_time > XQC_HIGH_THRESHOLD) {
++    conn->xplayer_deadline_threshold_checks++;
++    xqc_xplayer_deadline_decision_t decision =
++        xqc_xplayer_deadline_server_decision(buffer_time, srtt);
++
++    if (decision == XQC_XPLAYER_DEADLINE_HIGH_BUFFER_SKIP) {
++        conn->xplayer_deadline_high_buffer_skips++;
+         return XQC_FALSE;
+     }
+
+-    if (buffer_time < XQC_LOW_THRESHOLD || (double) srtt > buffer_time * 1e6) {
++    if (decision == XQC_XPLAYER_DEADLINE_REINJECT) {
++        conn->xplayer_deadline_reinject_decisions++;
+         return XQC_TRUE;
+     }
+
+diff --git a/src/transport/xqc_weighted_stream_scheduler.c b/src/transport/xqc_weighted_stream_scheduler.c
+index b9beac4..97cab02 100644
+--- a/src/transport/xqc_weighted_stream_scheduler.c
++++ b/src/transport/xqc_weighted_stream_scheduler.c
+@@ -5,6 +5,7 @@
+ #include "src/transport/xqc_packet_out.h"
+ #include "src/transport/xqc_send_ctl.h"
+ #include "src/transport/xqc_stream.h"
++#include "src/transport/xqc_xplayer_logic.h"
+
+ #include <stdio.h>
+ #include <sys/time.h>
+@@ -1592,11 +1593,19 @@ xqc_conn_weighted_stream_schedule(xqc_connection_t *conn)
+
+     xqc_conn_qoe_count_positive_streams(conn, &positive_streams,
+                                     &sendable_streams);
+
+-    if (has_qoe && conn->conn_type == XQC_CONN_TYPE_SERVER
+-        && conn->conn_settings.mp_scheduler_t
+-        && positive_streams > 1 && sendable_streams > 1)
++    if (has_qoe && xqc_xplayer_amphi_multistream_enabled(
++            conn->conn_type == XQC_CONN_TYPE_SERVER,
++            conn->conn_settings.mp_scheduler_t,
++            positive_streams, sendable_streams))
+     {
++        conn->xplayer_amphi_multistream_rounds++;
++        if (positive_streams > conn->xplayer_amphi_positive_streams_max) {
++            conn->xplayer_amphi_positive_streams_max = positive_streams;
++        }
++        if (sendable_streams > conn->xplayer_amphi_sendable_streams_max) {
++            conn->xplayer_amphi_sendable_streams_max = sendable_streams;
++        }
+         xqc_conn_compute_stream_path_ratios(conn);
+         qoe_scheduled = xqc_conn_qoe_drr_schedule_paths_by_owd(conn);
+     } else {
+diff --git a/src/transport/xqc_conn.c b/src/transport/xqc_conn.c
+index 4ce159a..45aef91 100644
+--- a/src/transport/xqc_conn.c
++++ b/src/transport/xqc_conn.c
+@@ -1542,6 +1542,23 @@ void
+         out_alpn_len = 0;
+     }
+
++    xqc_log(xc->log, XQC_LOG_REPORT,
++            "|xplayer_logic|role:%s|mp_enable:%ud|mp_scheduler_t:%ui|"
++            "qoe_stream_size:%ui|deadline_threshold_checks:%ui|"
++            "deadline_reinject_decisions:%ui|deadline_high_buffer_skips:%ui|"
++            "amphi_multistream_rounds:%ui|amphi_positive_streams_max:%ud|"
++            "amphi_sendable_streams_max:%ud|",
++            xc->conn_type == XQC_CONN_TYPE_SERVER ? "server" : "client",
++            xc->enable_multipath,
++            xc->conn_settings.mp_scheduler_t,
++            xc->conn_qoe_state.stream_size,
++            xc->xplayer_deadline_threshold_checks,
++            xc->xplayer_deadline_reinject_decisions,
++            xc->xplayer_deadline_high_buffer_skips,
++            xc->xplayer_amphi_multistream_rounds,
++            xc->xplayer_amphi_positive_streams_max,
++            xc->xplayer_amphi_sendable_streams_max);
++
+     xqc_log(xc->log, XQC_LOG_REPORT, "|%p|"
+             "has_0rtt:%d|0rtt_accept:%d|token_ok:%d|handshake_time:%ui|"
+             "first_send_delay:%ui|conn_persist:%ui|keyupdate_cnt:%d|err:0x%xi|close_msg:%s|%s|"

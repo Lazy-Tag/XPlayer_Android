@@ -1,0 +1,650 @@
+{
+  "schemaVersion": 1,
+  "playlistId": "blender-open-movies-fixed-bbb-av-30s-v1",
+  "title": "Blender Open Movies · fixed BBB six-rung A/V feed",
+  "formatId": "xplayer-avc-aac-segmentbase-2s-variable-ladder-v3",
+  "mediaBasePath": "/resource/",
+  "durationSec": 30,
+  "segmentDurationSec": 2,
+  "chunkCount": 15,
+  "audioRepresentation": {
+    "id": "a0_128k",
+    "bandwidth": 128000,
+    "codecs": "mp4a.40.2",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "videos": [
+    {
+      "id": "daily-dweebs",
+      "title": "The Daily Dweebs",
+      "mpdPath": "videos/daily-dweebs/manifest.mpd",
+      "representations": [
+        {
+          "id": "v0",
+          "resolution": "180p",
+          "bandwidth": 300000,
+          "codecs": "avc1.4D4028",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "id": "v1",
+          "resolution": "360p",
+          "bandwidth": 750000,
+          "codecs": "avc1.4D4028",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "id": "v2",
+          "resolution": "432p",
+          "bandwidth": 1200000,
+          "codecs": "avc1.4D4028",
+          "width": 768,
+          "height": 432
+        },
+        {
+          "id": "v3",
+          "resolution": "576p",
+          "bandwidth": 1850000,
+          "codecs": "avc1.4D4028",
+          "width": 1024,
+          "height": 576
+        },
+        {
+          "id": "v4",
+          "resolution": "720p",
+          "bandwidth": 2850000,
+          "codecs": "avc1.4D4028",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "id": "v5",
+          "resolution": "720p",
+          "bandwidth": 4300000,
+          "codecs": "avc1.4D4028",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "sourcePage": "https://video.blender.org/videos/watch/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1",
+      "sourceUrl": "https://video.blender.org/object-storage/web_videos/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1-1080.mp4",
+      "sourceSizeBytes": 12925261,
+      "sourceSha256": "4ae0792fe63588b61e4ed13326dc9c2a701f7f9be859139657cdf98f1caf09fb",
+      "sourceDurationSec": 60,
+      "clipStartSec": 4,
+      "license": "CC BY",
+      "attribution": "Blender Animation Studio · The Daily Dweebs"
+    },
+    {
+      "id": "caminandes-llamigos",
+      "title": "Caminandes 3: Llamigos",
+      "mpdPath": "videos/caminandes-llamigos/manifest.mpd",
+      "representations": [
+        {
+          "id": "v0",
+          "resolution": "180p",
+          "bandwidth": 300000,
+          "codecs": "avc1.4D4028",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "id": "v1",
+          "resolution": "360p",
+          "bandwidth": 750000,
+          "codecs": "avc1.4D4028",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "id": "v2",
+          "resolution": "432p",
+          "bandwidth": 1200000,
+          "codecs": "avc1.4D4028",
+          "width": 768,
+          "height": 432
+        },
+        {
+          "id": "v3",
+          "resolution": "576p",
+          "bandwidth": 1850000,
+          "codecs": "avc1.4D4028",
+          "width": 1024,
+          "height": 576
+        },
+        {
+          "id": "v4",
+          "resolution": "720p",
+          "bandwidth": 2850000,
+          "codecs": "avc1.4D4028",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "id": "v5",
+          "resolution": "720p",
+          "bandwidth": 4300000,
+          "codecs": "avc1.4D4028",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "sourcePage": "https://video.blender.org/videos/watch/23f3ef79-15dc-44c5-aa45-cf92e78a4509",
+      "sourceUrl": "https://video.blender.org/object-storage/web_videos/23f3ef79-15dc-44c5-aa45-cf92e78a4509-1080.mp4",
+      "sourceSizeBytes": 50940366,
+      "sourceSha256": "5d57bf180186a1e2923d34824aae00f19d3ea658564e6e5ff36636f535375e66",
+      "sourceDurationSec": 150,
+      "clipStartSec": 12,
+      "license": "CC BY",
+      "attribution": "Blender Animation Studio · Caminandes: Llamigos"
+    },
+    {
+      "id": "glass-half",
+      "title": "Glass Half",
+      "mpdPath": "videos/glass-half/manifest.mpd",
+      "representations": [
+        {
+          "id": "v0",
+          "resolution": "180p",
+          "bandwidth": 300000,
+          "codecs": "avc1.4D4028",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "id": "v1",
+          "resolution": "360p",
+          "bandwidth": 750000,
+          "codecs": "avc1.4D4028",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "id": "v2",
+          "resolution": "432p",
+          "bandwidth": 1200000,
+          "codecs": "avc1.4D4028",
+          "width": 768,
+          "height": 432
+        },
+        {
+          "id": "v3",
+          "resolution": "576p",
+          "bandwidth": 1850000,
+          "codecs": "avc1.4D4028",
+          "width": 1024,
+          "height": 576
+        },
+        {
+          "id": "v4",
+          "resolution": "720p",
+          "bandwidth": 2850000,
+          "codecs": "avc1.4D4028",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "id": "v5",
+          "resolution": "720p",
+          "bandwidth": 4300000,
+          "codecs": "avc1.4D4028",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "sourcePage": "https://video.blender.org/videos/watch/64222c8a-c4c7-4b3b-9850-7fb2078edcf6",
+      "sourceUrl": "https://video.blender.org/object-storage/web_videos/64222c8a-c4c7-4b3b-9850-7fb2078edcf6-1080.mp4",
+      "sourceSizeBytes": 41836933,
+      "sourceSha256": "c3c75677c9346576c540c777d160b6f5cb37dbf9290dba843d3c41382fdc3146",
+      "sourceDurationSec": 193,
+      "clipStartSec": 10,
+      "license": "CC BY",
+      "attribution": "Blender Animation Studio · Glass Half"
+    },
+    {
+      "id": "cosmos-laundromat",
+      "title": "Cosmos Laundromat: First Cycle",
+      "mpdPath": "videos/cosmos-laundromat/manifest.mpd",
+      "representations": [
+        {
+          "id": "v0",
+          "resolution": "180p",
+          "bandwidth": 300000,
+          "codecs": "avc1.4D4028",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "id": "v1",
+          "resolution": "360p",
+          "bandwidth": 750000,
+          "codecs": "avc1.4D4028",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "id": "v2",
+          "resolution": "432p",
+          "bandwidth": 1200000,
+          "codecs": "avc1.4D4028",
+          "width": 768,
+          "height": 432
+        },
+        {
+          "id": "v3",
+          "resolution": "576p",
+          "bandwidth": 1850000,
+          "codecs": "avc1.4D4028",
+          "width": 1024,
+          "height": 576
+        },
+        {
+          "id": "v4",
+          "resolution": "720p",
+          "bandwidth": 2850000,
+          "codecs": "avc1.4D4028",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "id": "v5",
+          "resolution": "720p",
+          "bandwidth": 4300000,
+          "codecs": "avc1.4D4028",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "sourcePage": "https://video.blender.org/videos/watch/f507dfdc-e73e-45a4-9778-d758cbe1ce96",
+      "sourceUrl": "https://video.blender.org/object-storage/web_videos/f507dfdc-e73e-45a4-9778-d758cbe1ce96-804.mp4",
+      "sourceSizeBytes": 229615260,
+      "sourceSha256": "c2cfbe209c485eb99c635bbfb44a0fc4d4ab7cd6fbfe26762d8c75c8d308c868",
+      "sourceDurationSec": 730,
+      "clipStartSec": 45,
+      "license": "CC BY",
+      "attribution": "Blender Foundation · Cosmos Laundromat"
+    },
+    {
+      "id": "big-buck-bunny",
+      "title": "Big Buck Bunny",
+      "mpdPath": "videos/big-buck-bunny/manifest.mpd",
+      "representations": [
+        {
+          "id": "v0",
+          "resolution": "180p",
+          "bandwidth": 300000,
+          "codecs": "avc1.4D4028",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "id": "v1",
+          "resolution": "360p",
+          "bandwidth": 750000,
+          "codecs": "avc1.4D4028",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "id": "v2",
+          "resolution": "432p",
+          "bandwidth": 1200000,
+          "codecs": "avc1.4D4028",
+          "width": 768,
+          "height": 432
+        },
+        {
+          "id": "v3",
+          "resolution": "576p",
+          "bandwidth": 1850000,
+          "codecs": "avc1.4D4028",
+          "width": 1024,
+          "height": 576
+        },
+        {
+          "id": "v4",
+          "resolution": "720p",
+          "bandwidth": 2850000,
+          "codecs": "avc1.4D4028",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "id": "v5",
+          "resolution": "720p",
+          "bandwidth": 4300000,
+          "codecs": "avc1.4D4028",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "sourcePage": "https://video.blender.org/videos/watch/6402b77c-b61f-4a06-96ca-c8420a2becf4",
+      "sourceUrl": "https://video.blender.org/object-storage/web_videos/6402b77c-b61f-4a06-96ca-c8420a2becf4-1080.mp4",
+      "sourceSizeBytes": 276266905,
+      "sourceSha256": "91768e73427fb1e4a3d3a419cb173e7a9d97340190734c361ac56fe2bb6c8a0d",
+      "sourceDurationSec": 634,
+      "clipStartSec": 30,
+      "license": "CC BY",
+      "attribution": "Blender Foundation · Big Buck Bunny"
+    },
+    {
+      "id": "spring",
+      "title": "Spring",
+      "mpdPath": "videos/spring/manifest.mpd",
+      "representations": [
+        {
+          "id": "v0",
+          "resolution": "180p",
+          "bandwidth": 300000,
+          "codecs": "avc1.4D4028",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "id": "v1",
+          "resolution": "360p",
+          "bandwidth": 750000,
+          "codecs": "avc1.4D4028",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "id": "v2",
+          "resolution": "432p",
+          "bandwidth": 1200000,
+          "codecs": "avc1.4D4028",
+          "width": 768,
+          "height": 432
+        },
+        {
+          "id": "v3",
+          "resolution": "576p",
+          "bandwidth": 1850000,
+          "codecs": "avc1.4D4028",
+          "width": 1024,
+          "height": 576
+        },
+        {
+          "id": "v4",
+          "resolution": "720p",
+          "bandwidth": 2850000,
+          "codecs": "avc1.4D4028",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "id": "v5",
+          "resolution": "720p",
+          "bandwidth": 4300000,
+          "codecs": "avc1.4D4028",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "sourcePage": "https://video.blender.org/videos/watch/3d95fb3d-c866-42c8-9db1-fe82f48ccb95",
+      "sourceUrl": "https://video.blender.org/object-storage/web_videos/3d95fb3d-c866-42c8-9db1-fe82f48ccb95-804.mp4",
+      "sourceSizeBytes": 110388897,
+      "sourceSha256": "9d11691b30a9fd192205224e9b0b59f918f33043ae600a791c9c6c1909d42309",
+      "sourceDurationSec": 464,
+      "clipStartSec": 30,
+      "license": "CC BY-SA",
+      "attribution": "Blender Animation Studio · Spring"
+    },
+    {
+      "id": "singularity",
+      "title": "SINGULARITY",
+      "mpdPath": "videos/singularity/manifest.mpd",
+      "representations": [
+        {
+          "id": "v0",
+          "resolution": "180p",
+          "bandwidth": 300000,
+          "codecs": "avc1.4D4028",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "id": "v1",
+          "resolution": "360p",
+          "bandwidth": 750000,
+          "codecs": "avc1.4D4028",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "id": "v2",
+          "resolution": "432p",
+          "bandwidth": 1200000,
+          "codecs": "avc1.4D4028",
+          "width": 768,
+          "height": 432
+        },
+        {
+          "id": "v3",
+          "resolution": "576p",
+          "bandwidth": 1850000,
+          "codecs": "avc1.4D4028",
+          "width": 1024,
+          "height": 576
+        },
+        {
+          "id": "v4",
+          "resolution": "720p",
+          "bandwidth": 2850000,
+          "codecs": "avc1.4D4028",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "id": "v5",
+          "resolution": "720p",
+          "bandwidth": 4300000,
+          "codecs": "avc1.4D4028",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "sourcePage": "https://video.blender.org/videos/watch/1ba07bbb-1456-4293-99a6-833fa450eda0",
+      "sourceUrl": "https://video.blender.org/object-storage/web_videos/f91fd74e-a81f-48ec-b92b-c9504ac46e31-1080.mp4",
+      "sourceSizeBytes": 236934618,
+      "sourceSha256": "1fa17c5b96ff5c838867f4f15c002e128588fc6e8818b21b5fbb6d89efc359bf",
+      "sourceDurationSec": 391,
+      "clipStartSec": 30,
+      "license": "CC BY-SA",
+      "attribution": "Blender Studio · SINGULARITY"
+    },
+    {
+      "id": "charge",
+      "title": "Charge",
+      "mpdPath": "videos/charge/manifest.mpd",
+      "representations": [
+        {
+          "id": "v0",
+          "resolution": "180p",
+          "bandwidth": 300000,
+          "codecs": "avc1.4D4028",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "id": "v1",
+          "resolution": "360p",
+          "bandwidth": 750000,
+          "codecs": "avc1.4D4028",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "id": "v2",
+          "resolution": "432p",
+          "bandwidth": 1200000,
+          "codecs": "avc1.4D4028",
+          "width": 768,
+          "height": 432
+        },
+        {
+          "id": "v3",
+          "resolution": "576p",
+          "bandwidth": 1850000,
+          "codecs": "avc1.4D4028",
+          "width": 1024,
+          "height": 576
+        },
+        {
+          "id": "v4",
+          "resolution": "720p",
+          "bandwidth": 2850000,
+          "codecs": "avc1.4D4028",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "id": "v5",
+          "resolution": "720p",
+          "bandwidth": 4300000,
+          "codecs": "avc1.4D4028",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "sourcePage": "https://video.blender.org/videos/watch/04da454b-9893-4184-98f3-248d00625efe",
+      "sourceUrl": "https://video.blender.org/object-storage/web_videos/020223f7-9721-4288-afab-71594f8d2411-1608.mp4",
+      "sourceSizeBytes": 191560304,
+      "sourceSha256": "4288be5a6737379b1c16b95b56708bd288c72097665797b2beff1c40ec5ba3e2",
+      "sourceDurationSec": 263,
+      "clipStartSec": 15,
+      "license": "CC BY",
+      "attribution": "Blender Studio · Charge"
+    },
+    {
+      "id": "sintel-trailer",
+      "title": "Sintel Trailer",
+      "mpdPath": "videos/sintel-trailer/manifest.mpd",
+      "representations": [
+        {
+          "id": "v0",
+          "resolution": "180p",
+          "bandwidth": 300000,
+          "codecs": "avc1.4D4028",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "id": "v1",
+          "resolution": "360p",
+          "bandwidth": 750000,
+          "codecs": "avc1.4D4028",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "id": "v2",
+          "resolution": "432p",
+          "bandwidth": 1200000,
+          "codecs": "avc1.4D4028",
+          "width": 768,
+          "height": 432
+        },
+        {
+          "id": "v3",
+          "resolution": "576p",
+          "bandwidth": 1850000,
+          "codecs": "avc1.4D4028",
+          "width": 1024,
+          "height": 576
+        },
+        {
+          "id": "v4",
+          "resolution": "720p",
+          "bandwidth": 2850000,
+          "codecs": "avc1.4D4028",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "id": "v5",
+          "resolution": "720p",
+          "bandwidth": 4300000,
+          "codecs": "avc1.4D4028",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "sourcePage": "https://durian.blender.org/",
+      "sourceUrl": "https://download.blender.org/durian/trailer/sintel_trailer-1080p.mp4",
+      "sourceSizeBytes": 14621544,
+      "sourceSha256": "34bbd52a4b89fdf63c8ace50b268da26653a59508288100cd3c23de276db7931",
+      "sourceDurationSec": 52,
+      "clipStartSec": 5,
+      "license": "CC BY",
+      "attribution": "Blender Foundation · Sintel Trailer"
+    },
+    {
+      "id": "coffee-run",
+      "title": "Coffee Run",
+      "mpdPath": "videos/coffee-run/manifest.mpd",
+      "representations": [
+        {
+          "id": "v0",
+          "resolution": "180p",
+          "bandwidth": 300000,
+          "codecs": "avc1.4D4028",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "id": "v1",
+          "resolution": "360p",
+          "bandwidth": 750000,
+          "codecs": "avc1.4D4028",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "id": "v2",
+          "resolution": "432p",
+          "bandwidth": 1200000,
+          "codecs": "avc1.4D4028",
+          "width": 768,
+          "height": 432
+        },
+        {
+          "id": "v3",
+          "resolution": "576p",
+          "bandwidth": 1850000,
+          "codecs": "avc1.4D4028",
+          "width": 1024,
+          "height": 576
+        },
+        {
+          "id": "v4",
+          "resolution": "720p",
+          "bandwidth": 2850000,
+          "codecs": "avc1.4D4028",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "id": "v5",
+          "resolution": "720p",
+          "bandwidth": 4300000,
+          "codecs": "avc1.4D4028",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "sourcePage": "https://video.blender.org/videos/watch/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1",
+      "sourceUrl": "https://video.blender.org/object-storage/web_videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-804.mp4",
+      "sourceSizeBytes": 42603365,
+      "sourceSha256": "ae9577a8dac9acea202df72f28999cdbd089fa5cbfbd9d8e9f038e85ce5f56f9",
+      "sourceDurationSec": 184,
+      "clipStartSec": 10,
+      "license": "CC BY",
+      "attribution": "Blender Studio · Coffee Run"
+    }
+  ],
+  "ladderProfile": "bbb-fixed-6-v1"
+}
